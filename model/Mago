@@ -1,0 +1,48 @@
+package model;
+
+import enums.Elementos;
+import enums.Raridade;
+
+/**Herança
+ * A classe Mago é uma subclasse de Personagem,
+ */
+
+public class Mago extends Personagem {
+    // Atributos específicos do Mago
+    private int mana;
+    private int qtdMagias;
+
+    public Mago(String nome, int nivel, int vida, Elementos elemento, Raridade raridade, int mana, int qtdMagias) {
+        super(nome, nivel, vida, elemento, raridade);
+        this.mana = mana;
+        this.qtdMagias = qtdMagias;
+    }
+    @Override
+    public void atacar() {
+        int danoBase = 20; // Dano base do ataque do mago
+        int danoTotal = (int)(danoBase * this.getRaridade().getMultiplicadorDano());
+        System.out.println(this.getNome() + " lança um feitiço causando " + danoTotal + " de dano!");
+    }
+    /** Overload do método atacar */
+    public void atacar(String alvo) {
+        if(this.mana >= 10) {
+            int danoBase = 15; // Dano base do ataque do mago
+            int danoTotal = (int)(danoBase * this.getRaridade().getMultiplicadorDano());
+            System.out.println(this.getNome() + " lança um feitiço em " + alvo + " causando " + danoTotal + " de dano!");
+            this.mana -= 10; // Consome mana para atacar
+        } else {
+            System.out.println(this.getNome() + " não tem mana suficiente para atacar!");
+        }
+    }
+    @Override
+    public void exibirFicha() {
+        super.exibirFicha();
+        System.out.println("Mana: " + this.mana);
+        System.out.println("Quantidade de Magias: " + this.qtdMagias);
+    }
+    // Getters e Setters
+    public int getMana() { return mana; }
+    public void setMana(int mana) { this.mana = mana; }
+    public int getQtdMagias() { return qtdMagias; }
+    public void setQtdMagias(int qtdMagias) { this.qtdMagias = qtdMagias; }
+}
